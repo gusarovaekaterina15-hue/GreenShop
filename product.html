@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenShop — Товар</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #f5f5f5; color: #333; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; }
+
+    .header {
+      background: #fff;
+      border-bottom: 1px solid #e8e8e8;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      height: 70px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #2e7d32;
+    }
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: #4caf50;
+      border-radius: 50% 50% 50% 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 16px;
+    }
+    .nav { display: flex; gap: 32px; }
+    .nav a {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+      transition: color .2s;
+    }
+    .nav a:hover { color: #4caf50; }
+    .header-actions { display: flex; align-items: center; gap: 20px; }
+    .header-actions .icon-btn {
+      background: none;
+      border: none;
+      font-size: 18px;
+      color: #333;
+      cursor: pointer;
+      position: relative;
+    }
+    .cart-badge {
+      position: absolute;
+      top: -6px; right: -8px;
+      background: #4caf50;
+      color: #fff;
+      font-size: 10px;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+    .btn-login {
+      background: #4caf50;
+      color: #fff;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .breadcrumb {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 20px;
+      font-size: 13px;
+      color: #999;
+    }
+    .breadcrumb a { color: #999; }
+    .breadcrumb a:hover { color: #4caf50; }
+    .breadcrumb span { margin: 0 8px; }
+
+    .product-detail {
+      max-width: 1200px;
+      margin: 0 auto 40px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      background: #fff;
+      border-radius: 8px;
+    }
+
+    .product-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .main-image {
+      width: 100%;
+      height: 450px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f9f9f9;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .main-image img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .thumbnail-list {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+    .thumbnail {
+      width: 80px;
+      height: 80px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: border-color .2s;
+      background: #f9f9f9;
+    }
+    .thumbnail:hover,
+    .thumbnail.active {
+      border-color: #4caf50;
+    }
+    .thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-info h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 12px;
+    }
+    .product-price {
+      font-size: 24px;
+      font-weight: 700;
+      color: #4caf50;
+      margin-bottom: 16px;
+    }
+    .product-price .old {
+      text-decoration: line-through;
+      color: #bbb;
+      font-size: 16px;
+      font-weight: 400;
+      margin-left: 8px;
+    }
+    .product-rating {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .stars {
+      color: #ffc107;
+      font-size: 14px;
+    }
+    .reviews-count {
+      font-size: 13px;
+      color: #999;
+    }
+    .short-description {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #666;
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #eee;
+    }
+    .short-description strong { color: #333; }
+
+    .size-selector { margin-bottom: 24px; }
+    .size-selector label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #333;
+    }
+    .size-options { display: flex; gap: 10px; }
+    .size-option {
+      width: 40px;
+      height: 40px;
+      border: 2px solid #e0e0e0;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .size-option:hover,
+    .size-option.active {
+      border-color: #4caf50;
+      background: #4caf50;
+      color: #fff;
+    }
+
+    .cart-actions {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .quantity-selector {
+      display: flex;
+      align-items: center;
+      border: 2px solid #e0e0e0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .quantity-selector button {
+      width: 40px;
+      height: 44px;
+      border: none;
+      background: #f5f5f5;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background .2s;
+    }
+    .quantity-selector button:hover { background: #e0e0e0; }
+    .quantity-selector input {
+      width: 50px;
+      height: 44px;
+      border: none;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .btn-buy-now {
+      flex: 1;
+      background: #4caf50;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: background .2s;
+    }
+    .btn-buy-now:hover { background: #388e3c; }
+    .btn-add-cart {
+      width: 44px;
+      height: 44px;
+      border: 2px solid #4caf50;
+      background: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 18px;
+      color: #4caf50;
+      transition: all .2s;
+    }
+    .btn-add-cart:hover { background: #4caf50; color: #fff; }
+    .btn-wishlist {
+      width: 44px;
+      height: 44px;
+      border: 2px solid #e0e0e0;
+      background: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 18px;
+      color: #999;
+      transition: all .2s;
+    }
+    .btn-wishlist:hover { border-color: #f44336; color: #f44336; }
+
+    .product-meta {
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+      font-size: 13px;
+    }
+    .meta-item {
+      display: flex;
+      margin-bottom: 8px;
+      color: #666;
+    }
+    .meta-item strong {
+      min-width: 100px;
+      color: #333;
+    }
+    .meta-item a { color: #4caf50; }
+    .meta-item a:hover { text-decoration: underline; }
+
+    .share-section {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+    }
+    .share-section span {
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+      margin-right: 12px;
+    }
+    .share-buttons { display: inline-flex; gap: 8px; }
+    .share-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #f5f5f5;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #666;
+      transition: all .2s;
+    }
+    .share-btn:hover { background: #4caf50; color: #fff; }
+
+    .product-tabs {
+      max-width: 1200px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+    }
+    .tabs-header {
+      display: flex;
+      gap: 40px;
+      border-bottom: 2px solid #eee;
+      margin-bottom: 30px;
+    }
+    .tab-btn {
+      padding: 12px 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #999;
+      cursor: pointer;
+      position: relative;
+      border: none;
+      background: none;
+    }
+    .tab-btn.active { color: #4caf50; }
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0; right: 0;
+      height: 2px;
+      background: #4caf50;
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .description-text {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #666;
+    }
+    .description-text p { margin-bottom: 16px; }
+
+    .related-products {
+      max-width: 1200px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+    }
+    .related-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+    }
+    .related-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      border: 1px solid #eee;
+      transition: box-shadow .2s, transform .2s;
+      cursor: pointer;
+      display: block;
+    }
+    .related-card:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transform: translateY(-2px);
+    }
+    .related-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: contain;
+      margin-bottom: 12px;
+    }
+    .related-card .name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 6px;
+    }
+    .related-card .price {
+      font-size: 15px;
+      font-weight: 700;
+      color: #4caf50;
+    }
+
+    .footer {
+      background: #2e7d32;
+      color: #fff;
+      padding: 40px 20px 20px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: flex;
+      gap: 40px;
+      margin-bottom: 32px;
+    }
+    .footer-col { flex: 1; }
+    .footer-col h5 {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .footer-col ul li {
+      margin-bottom: 8px;
+    }
+    .footer-col ul li a {
+      font-size: 12px;
+      color: rgba(255,255,255,0.7);
+      transition: color .2s;
+    }
+    .footer-col ul li a:hover { color: #fff; }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .footer-brand .logo-icon-sm {
+      width: 28px; height: 28px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50% 50% 50% 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    .footer-brand span {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .social-icons {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .social-icons a {
+      width: 32px; height: 32px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #fff;
+      transition: background .2s;
+    }
+    .social-icons a:hover { background: rgba(255,255,255,0.3); }
+    .payment-icons {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .payment-icons span {
+      background: rgba(255,255,255,0.15);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding-top: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    @media (max-width: 768px) {
+      .product-detail { grid-template-columns: 1fr; gap: 30px; padding: 20px; }
+      .related-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fas fa-leaf"></i></div>
+        GREENSHOP
+      </a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="#" style="color:#4caf50;">Магазин</a>
+       
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn"><i class="fas fa-search"></i></button>
+        <a href="cart.html" class="icon-btn" title="Корзина">
+  <i class="fas fa-shopping-cart"></i>
+  <span class="cart-badge" id="cart-count">0</span>
+</a>
+        <button class="btn-login"><i class="fas fa-sign-in-alt"></i> Вход</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="breadcrumb" id="breadcrumb">
+    <a href="index.html">Главная</a> <span>/</span>
+    <a href="#">Магазин</a> <span>/</span>
+    <span id="breadcrumb-name">Товар</span>
+  </div>
+
+  <div class="product-detail" id="product-detail">
+    <!-- Содержимое генерируется через JavaScript -->
+  </div>
+
+  <div class="product-tabs">
+    <div class="tabs-header">
+      <button class="tab-btn active" onclick="switchTab('description', this)">Описание товара</button>
+      <button class="tab-btn" onclick="switchTab('reviews', this)">Обзоры (19)</button>
+    </div>
+    <div id="description" class="tab-content active">
+      <div class="description-text" id="description-text"></div>
+    </div>
+    <div id="reviews" class="tab-content">
+      <div class="description-text">
+        <p>Отзывы клиентов появятся здесь...</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="related-products">
+    <h3 class="related-title">
+      <i class="fas fa-leaf" style="color:#4caf50;"></i>
+      Возможно, вас заинтересует
+    </h3>
+    <div class="related-grid" id="related-grid"></div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <div class="logo-icon-sm"><i class="fas fa-leaf"></i></div>
+            <span>GREENSHOP</span>
+          </div>
+          <p style="font-size:13px;color:rgba(255,255,255,0.6);line-height:1.6;margin-bottom:12px;">
+            г. Пенза, ул. Дружбы, 6
+          </p>
+          <p style="font-size:13px;color:rgba(255,255,255,0.6);line-height:1.6;margin-bottom:12px;">
+            contact@greenshop.com
+          </p>
+          <p style="font-size:13px;color:rgba(255,255,255,0.6);line-height:1.6;margin-bottom:12px;">
+            +88 01911 717 490
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Мой аккаунт</h5>
+          <ul>
+            <li><a href="#">Мой аккаунт</a></li>
+            <li><a href="#">Наши магазины</a></li>
+            <li><a href="#">Связаться с нами</a></li>
+            <li><a href="#">Карьера</a></li>
+            <li><a href="#">Специальные предложения</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Помощь и руководство</h5>
+          <ul>
+            <li><a href="#">Справочный центр</a></li>
+            <li><a href="#">Как купить</a></li>
+            <li><a href="#">Доставка</a></li>
+            <li><a href="#">Правила пользования товаром</a></li>
+            <li><a href="#">Как вернуть товар</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Категории</h5>
+          <ul>
+            <li><a href="#">Комнатные растения</a></li>
+            <li><a href="#">Комнатные растения в горшках</a></li>
+            <li><a href="#">Семена</a></li>
+            <li><a href="#">Маленькие растения</a></li>
+            <li><a href="#">Аксессуары</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Социальные сети</h5>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+          <h5 style="margin-top:20px;">Мы принимаем</h5>
+          <div class="payment-icons">
+            <span>PayPal</span>
+            <span><i class="fab fa-cc-mastercard"></i> MC</span>
+            <span><i class="fab fa-cc-visa"></i> VISA</span>
+            <span>American Express</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 GreenShop. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== БАЗА ДАННЫХ ТОВАРОВ =====
+    const products = {
+      1: {
+        name: "Дейзи Барбертон",
+        price: 119,
+        oldPrice: null,
+        rating: 4.5,
+        reviews: 19,
+        sku: "1995708727764",
+        category: "Горшечные растения",
+        tags: ["Дом", "Сад", "Растения"],
+        sizes: ["S", "M", "L", "XL"],
+        defaultSize: "S",
+        image: "img-png/istockphoto-1439423385-170667a.jpg",
+        thumbs: [
+          "img-png/istockphoto-1439423385-170667a.jpg",
+          "img-png/istockphoto-1413022835-170667a.jpg",
+          "img-png/137-1377001_painted-desert-barberton-daisy.png",
+          "img-png/istockphoto-1439423411-170667a.jpg"
+        ],
+        shortDesc: "Корзинка-ящик цилиндрическая кашпо поставляется с деревянной подставкой, которая помогает приподнять ваши растения над землёй. Это улучшает визуальное восприятие композиции и обеспечивает лучшую циркуляцию воздуха вокруг горшка.",
+        fullDesc: "<p>Корзинка-ящик цилиндрическая кашпо поставляется с деревянной подставкой, которая помогает приподнять растения над поверхностью пола или земли. Это не только улучшает визуальное восприятие композиции, но и обеспечивает лучшую циркуляцию воздуха вокруг горшка, защищает керамику от прямого контакта с влагой и снижает риск повреждения напольного покрытия.</p><p>Горшок изготовлен из обожжённой глины высокой плотности, отличается устойчивостью к перепадам температур и долговечностью. Лаконичная цилиндрическая форма и натуральная текстура древесины опоры делают его универсальным элементом декора для современных интерьеров, оранжерей и офисных пространств.</p><p>В конструкции предусмотрено дренажное отверстие и съёмный поддон для сбора лишней воды. Выберите сочетание практичности и эстетики — ваши зелёные питомцы заслуживают надёжной и стильной опоры.</p>"
+      },
+      2: {
+        name: "Бегония с ангельским крылом",
+        price: 169,
+        oldPrice: null,
+        rating: 4.5,
+        reviews: 14,
+        sku: "1995708727765",
+        category: "Комнатные растения",
+        tags: ["Дом", "Сад", "Растения"],
+        sizes: ["S", "M", "L", "XL"],
+        defaultSize: "M",
+        image: "img-png/508e9df0e4f8191db8f3cfd8f4e5c8ed.jpg",
+        thumbs: [
+          "img-png/508e9df0e4f8191db8f3cfd8f4e5c8ed.jpg",
+          "img-png/7585827601.jpg",
+          "img-png/i.webp",
+          "img-png/3940.webp"
+        ],
+        shortDesc: "Бегония с оригинальными крыловидными листьями — эффектное тропическое растение, которое украсит любой интерьер. Кашпо поставляется с деревянной подставкой, которая помогает приподнять ваши растения над землёй.",
+        fullDesc: "<p>Бегония с ангельским крылом — одно из самых эффектных комнатных растений. Её крупные асимметричные листья с серебристыми пятнами напоминают крылья ангела, что и дало растению такое поэтичное название.</p><p>Горшок изготовлен из обожжённой глины высокой плотности, отличается устойчивостью к перепадам температур и долговечностью. Лаконичная цилиндрическая форма и натуральная текстура древесины опоры делают этот комплект универсальным элементом декора для современных интерьеров, оранжерей и офисных пространств.</p><p>В конструкции предусмотрено дренажное отверстие и съёмный поддон для сбора лишней воды. Растение неприхотливо, хорошо переносит полутень и требует умеренного полива.</p>"
+      },
+      3: {
+        name: "Африканская фиалка",
+        price: 199,
+        oldPrice: 229,
+        rating: 4.5,
+        reviews: 25,
+        sku: "1995708727766",
+        category: "Цветущие растения",
+        tags: ["Дом", "Цветы"],
+        sizes: ["S", "M", "L"],
+        defaultSize: "S",
+        image: "img-png/055b9ca2083c007c75677add98eb2c11.jpg",
+        thumbs: [
+          "img-png/055b9ca2083c007c75677add98eb2c11.jpg",
+          "img-png/e842032e-c212-4ca7-9d13-b807e5ee2fca.webp",
+          "img-png/43267.1500x0.jpg",
+          "img-png/78.jpg"
+        ],
+        shortDesc: "Нежная цветущая фиалка с бархатистыми листьями. Идеальна для подоконников и небольших пространств. Поставляется с деревянной подставкой.",
+        fullDesc: "<p>Африканская фиалка (сенполия) — компактное цветущее растение, которое радует яркими цветами практически круглый год. Требует хорошего освещения и регулярного, но умеренного полива.</p><p>Горшок изготовлен из обожжённой глины высокой плотности, отличается устойчивостью к перепадам температур и долговечностью. Лаконичная цилиндрическая форма и натуральная текстура древесины опоры делают его универсальным элементом декора.</p><p>В конструкции предусмотрено дренажное отверстие и съёмный поддон для сбора лишней воды. Идеальный выбор для любителей цветущих растений.</p>"
+      },
+      4: {
+        name: "Пляжная лучная лилия",
+        price: 129,
+        oldPrice: null,
+        rating: 4,
+        reviews: 8,
+        sku: "1995708727767",
+        category: "Луковичные",
+        tags: ["Сад", "Растения"],
+        sizes: ["M", "L", "XL"],
+        defaultSize: "M",
+        image: "img-png/d168cc657e0f6a6da24c610de71316fb.jpg",
+        thumbs: [
+          "img-png/d168cc657e0f6a6da24c610de71316fb.jpg",
+          "img-png/s5uc125q9onvbgvrdkzhhrxe5ls9u57b.jpg",
+          "img-png/6519212877bd1a6576b7d976d09d688f-600x600.jpg",
+          "img-png/1.webp"
+        ],
+        shortDesc: "Экзотическая лилия с длинными узкими листьями. Отлично подходит для солнечных мест. Поставляется с деревянной подставкой.",
+        fullDesc: "<p>Пляжная лучная лилия — это неприхотливое многолетнее растение с декоративными листьями и красивыми цветками. Прекрасно растёт как в саду, так и в больших горшках на террасе.</p><p>Горшок изготовлен из обожжённой глины высокой плотности, отличается устойчивостью к перепадам температур и долговечностью. Лаконичная цилиндрическая форма и натуральная текстура древесины опоры делают его универсальным элементом декора.</p><p>В конструкции предусмотрено дренажное отверстие и съёмный поддон для сбора лишней воды. Растение любит яркий рассеянный свет и умеренный полив.</p>"
+      },
+      5: {
+        name: "Краснеющая бромелия",
+        price: 139,
+        oldPrice: null,
+        rating: 4.5,
+        reviews: 15,
+        sku: "1995708727768",
+        category: "Тропические растения",
+        tags: ["Дом", "Тропики"],
+        sizes: ["S", "M", "L"],
+        defaultSize: "M",
+        image: "img-png/000a1f331d330164038f4f28cfb27601.jpg",
+        thumbs: [
+          "img-png/000a1f331d330164038f4f28cfb27601.jpg",
+          "img-png/MG_0445.jpg",
+          "img-png/istockphoto-526306371-170667a.jpg",
+          "img-png/3979303.jpg"
+        ],
+        shortDesc: "Яркая тропическая бромелия с красным соцветием. Станет центром внимания в любом интерьере. Поставляется с деревянной подставкой.",
+        fullDesc: "<p>Бромелия — эффектное тропическое растение, известное своим ярким соцветием. Неприхотлива в уходе, предпочитает яркий рассеянный свет и высокую влажность воздуха.</p><p>Горшок изготовлен из обожжённой глины высокой плотности, отличается устойчивостью к перепадам температур и долговечностью. Лаконичная цилиндрическая форма и натуральная текстура древесины опоры делают его универсальным элементом декора.</p><p>В конструкции предусмотрено дренажное отверстие и съёмный поддон для сбора лишней воды. Идеальный выбор для создания тропической атмосферы в вашем доме.</p>"
+      },
+      6: {
+        name: "Пилея Кадье",
+        price: 179,
+        oldPrice: null,
+        rating: 4.5,
+        reviews: 10,
+        sku: "1995708727769",
+        category: "Декоративно-лиственные",
+        tags: ["Дом", "Растения"],
+        sizes: ["S", "M"],
+        defaultSize: "S",
+        image: "img-png/11_1.png",
+        thumbs: [
+          "img-png/11_1.png",
+          "img-png/imekanbitkisi10cmpileacadiereikaryadiei-1.avif",
+          "img-png/518HhPiyPeL._AC_UL960_QL65_.jpg",
+          "img-png/pileja-kade-1-jpg.webp"
+        ],
+        shortDesc: "Компактное растение с серебристыми пятнами на листьях. Отлично подходит для рабочих столов и полок. Поставляется с деревянной подставкой.",
+        fullDesc: "<p>Пилея Кадье (алюминиевое растение) — небольшое декоративно-лиственное растение с характерными серебристыми пятнами на тёмно-зелёных листьях. Легко размножается черенками.</p><p>Горшок изготовлен из обожжённой глины высокой плотности, отличается устойчивостью к перепадам температур и долговечностью. Лаконичная цилиндрическая форма и натуральная текстура древесины опоры делают его универсальным элементом декора.</p><p>В конструкции предусмотрено дренажное отверстие и съёмный поддон для сбора лишней воды. Растение предпочитает яркий рассеянный свет и умеренный полив.</p>"
+      },
+      7: {
+        name: "Папоротник «Птичье гнездо»",
+        price: 99,
+        oldPrice: null,
+        rating: 4,
+        reviews: 22,
+        sku: "1995708727770",
+        category: "Папоротники",
+        tags: ["Дом", "Тропики"],
+        sizes: ["M", "L", "XL"],
+        defaultSize: "L",
+        image: "img-png/bc26e5b94368539281f047b262165dce.jpg",
+        thumbs: [
+          "img-png/bc26e5b94368539281f047b262165dce.jpg",
+          "img-png/Снимок3.PNG",
+          "img-png/23c087c1dc7faa3e0d77a6a0c8a23b38.jpg",
+          "img-png/61a6ec07313448d660bd586f67nz--tsvety-i-floristika-paporotnik-ptiche-gnezdo-52sm-d.jpg"
+        ],
+        shortDesc: "Популярный тропический папоротник с широкими глянцевыми листьями. Создаёт ощущение тропического леса. Поставляется с деревянной подставкой.",
+        fullDesc: "<p>Папоротник «Птичье гнездо» (асплениум) — эффектное эпифитное растение с широкими волнистыми листьями. Предпочитает высокую влажность и рассеянный свет, отлично подходит для ванных комнат.</p><p>Горшок изготовлен из обожжённой глины высокой плотности, отличается устойчивостью к перепадам температур и долговечностью. Лаконичная цилиндрическая форма и натуральная текстура древесины опоры делают его универсальным элементом декора.</p><p>В конструкции предусмотрено дренажное отверстие и съёмный поддон для сбора лишней воды. Регулярное опрыскивание поможет сохранить декоративность растения.</p>"
+      },
+      8: {
+        name: "Широколистная Женская пальма",
+        price: 59,
+        oldPrice: null,
+        rating: 4,
+        reviews: 30,
+        sku: "1995708727771",
+        category: "Пальмы",
+        tags: ["Дом", "Сад"],
+        sizes: ["M", "L", "XL"],
+        defaultSize: "L",
+        image: "img-png/ecb6ccc26223347e5a2a1100092cb3ad.jpg",
+        thumbs: [
+          "img-png/ecb6ccc26223347e5a2a1100092cb3ad.jpg",
+          "img-png/9abc3bd52adfefaf71ef291b001181ce.jpg",
+          "img-png/i (1).webp",
+          "img-png/i (2).webp"
+        ],
+        shortDesc: "Неприхотливая комнатная пальма с широкими листьями. Превратит ваш дом в тропический оазис. Поставляется с деревянной подставкой.",
+        fullDesc: "<p>Женская пальма (хамедорея) — одна из самых неприхотливых комнатных пальм. Хорошо растёт в полутени, не требует частого полива и прекрасно очищает воздух в помещении.</p><p>Горшок изготовлен из обожжённой глины высокой плотности, отличается устойчивостью к перепадам температур и долговечностью. Лаконичная цилиндрическая форма и натуральная текстура древесины опоры делают его универсальным элементом декора.</p><p>В конструкции предусмотрено дренажное отверстие и съёмный поддон для сбора лишней воды. Идеальный выбор для начинающих садоводов.</p>"
+      },
+      9: {
+        name: "Китайское вечнозеленое растение",
+        price: 39,
+        oldPrice: null,
+        rating: 4,
+        reviews: 45,
+        sku: "1995708727772",
+        category: "Вечнозелёные",
+        tags: ["Дом", "Офис"],
+        sizes: ["S", "M"],
+        defaultSize: "S",
+        image: "img-png/eccbc682b8cb3b0e7086ee53f47330ca.jpg",
+        thumbs: [
+          "img-png/eccbc682b8cb3b0e7086ee53f47330ca.jpg",
+          "img-png/istockphoto-1339832670-170667a.jpg",
+          "img-png/aglaonema-strajp-12-45.jpg",
+          "img-png/i (3).webp"
+        ],
+        shortDesc: "Компактное вечнозелёное растение, идеальное для начинающих. Практически не требует ухода. Поставляется с деревянной подставкой.",
+        fullDesc: "<p>Китайское вечнозелёное растение — идеальный выбор для новичков. Оно выдерживает низкую освещённость, редкий полив и различные температурные условия. Отлично подходит для офисов.</p><p>Горшок изготовлен из обожжённой глины высокой плотности, отличается устойчивостью к перепадам температур и долговечностью. Лаконичная цилиндрическая форма и натуральная текстура древесины опоры делают его универсальным элементом декора.</p><p>В конструкции предусмотрено дренажное отверстие и съёмный поддон для сбора лишней воды. Растение легко размножается делением куста.</p>"
+      }
+    };
+
+    // ===== ЧТЕНИЕ ID ИЗ URL =====
+    const params = new URLSearchParams(window.location.search);
+    const productId = parseInt(params.get('id')) || 1;
+    const product = products[productId];
+
+    // ===== ПЕРЕМЕННЫЕ =====
+    let quantity = 1;
+    
+
+    // ===== РЕНДЕРИНГ СТРАНИЦЫ =====
+    const detailContainer = document.getElementById('product-detail');
+    const descText = document.getElementById('description-text');
+    const relatedGrid = document.getElementById('related-grid');
+
+    if (!product) {
+      detailContainer.innerHTML = `
+        <div class="not-found">
+          <i class="fas fa-leaf"></i>
+          <h2>Товар не найден</h2>
+          <p style="margin-top:16px;">
+            <a href="index.html" style="color:#4caf50;font-weight:600;">
+              ← Вернуться в магазин
+            </a>
+          </p>
+        </div>
+      `;
+    } else {
+      // Обновляем заголовок и хлебные крошки
+      document.title = `${product.name} — GreenShop`;
+      document.getElementById('breadcrumb-name').textContent = product.name;
+
+      // Генерируем звёзды рейтинга
+      function renderStars(rating) {
+        let html = '';
+        for (let i = 1; i <= 5; i++) {
+          if (i <= Math.floor(rating)) {
+            html += '<i class="fas fa-star"></i>';
+          } else if (i - 0.5 <= rating) {
+            html += '<i class="fas fa-star-half-alt"></i>';
+          } else {
+            html += '<i class="far fa-star"></i>';
+          }
+        }
+        return html;
+      }
+
+      // Цена (с учётом старой цены)
+      const priceHtml = product.oldPrice
+        ? `$${product.price}.00 <span class="old">$${product.oldPrice}.00</span>`
+        : `$${product.price}.00`;
+
+      // Размеры
+      const sizesHtml = product.sizes.map(s =>
+        `<div class="size-option ${s === product.defaultSize ? 'active' : ''}" onclick="selectSize(this)">${s}</div>`
+      ).join('');
+
+      // Теги
+      const tagsHtml = product.tags.map(t =>
+        `<a href="#">${t}</a>`
+      ).join(', ');
+
+      // Миниатюры
+      const thumbsHtml = product.thumbs.map((src, i) =>
+        `<div class="thumbnail ${i === 0 ? 'active' : ''}" onclick="changeImage(this, '${src}')">
+          <img src="${src}" alt="Фото ${i+1}">
+        </div>`
+      ).join('');
+
+      // Основное содержимое страницы
+      detailContainer.innerHTML = `
+        <div class="product-gallery">
+          <div class="main-image">
+            <img src="${product.image}" alt="${product.name}" id="main-img">
+          </div>
+          <div class="thumbnail-list">
+            ${thumbsHtml}
+          </div>
+        </div>
+
+        <div class="product-info">
+          <h1>${product.name}</h1>
+          <div class="product-price">${priceHtml}</div>
+          
+          <div class="product-rating">
+            <div class="stars">${renderStars(product.rating)}</div>
+            <span class="reviews-count">${product.reviews} Отзывов клиента</span>
+          </div>
+
+          <div class="short-description">
+            <strong>Краткое описание:</strong><br>
+            ${product.shortDesc}
+          </div>
+
+          <div class="size-selector">
+            <label>Размеры:</label>
+            <div class="size-options">
+              ${sizesHtml}
+            </div>
+          </div>
+
+          <div class="cart-actions">
+            <div class="quantity-selector">
+              <button onclick="changeQty(-1)">-</button>
+              <input type="text" value="1" id="qty-input" readonly>
+              <button onclick="changeQty(1)">+</button>
+            </div>
+            <button class="btn-buy-now" onclick="buyNow()">КУПИТЬ СЕЙЧАС</button>
+            <button class="btn-add-cart" onclick="addToCart()" title="Добавить в корзину">
+              <i class="fas fa-shopping-cart"></i>
+            </button>
+            <button class="btn-wishlist" onclick="toggleWishlist()" title="В избранное">
+              <i class="far fa-heart"></i>
+            </button>
+          </div>
+
+          <div class="product-meta">
+            <div class="meta-item">
+              <strong>SKU:</strong>
+              <span>${product.sku}</span>
+            </div>
+            <div class="meta-item">
+              <strong>Категория:</strong>
+              <a href="#">${product.category}</a>
+            </div>
+            <div class="meta-item">
+              <strong>Метки:</strong>
+              <span>${tagsHtml}</span>
+            </div>
+          </div>
+
+          <div class="share-section">
+            <span>Поделиться этим продуктом:</span>
+            <div class="share-buttons">
+              <a href="#" class="share-btn"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="share-btn"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="share-btn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" class="share-btn"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Описание
+      descText.innerHTML = product.fullDesc;
+
+      // Похожие товары (все кроме текущего)
+      Object.entries(products)
+        .filter(([id]) => parseInt(id) !== productId)
+        .slice(0, 5)
+        .forEach(([id, p]) => {
+          const card = document.createElement('a');
+          card.href = `product.html?id=${id}`;
+          card.className = 'related-card';
+          card.innerHTML = `
+            <img src="${p.image}" alt="${p.name}">
+            <div class="name">${p.name}</div>
+            <div class="price">$${p.price}.00</div>
+          `;
+          relatedGrid.appendChild(card);
+        });
+    }
+
+    // ===== ФУНКЦИИ =====
+    function changeImage(thumb, src) {
+      document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+      thumb.classList.add('active');
+      document.getElementById('main-img').src = src;
+    }
+
+    function changeQty(delta) {
+      quantity += delta;
+      if (quantity < 1) quantity = 1;
+      if (quantity > 10) quantity = 10;
+      document.getElementById('qty-input').value = quantity;
+    }
+
+    function selectSize(el) {
+      document.querySelectorAll('.size-option').forEach(o => o.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function addToCart() {
+  if (!product) return;
+  
+  // Получаем текущую корзину из localStorage
+  let currentCart = JSON.parse(localStorage.getItem('cart')) || [];
+  
+  // Проверяем, есть ли уже такой товар
+  const existingItem = currentCart.find(item => item.id === productId);
+  
+  if (existingItem) {
+    existingItem.quantity += quantity;
+  } else {
+    // Добавляем новый товар со всеми данными
+    currentCart.push({
+      id: productId,
+      name: product.name,
+      price: product.price,
+      image: product.image,
+      sku: product.sku,
+      quantity: quantity
+    });
+  }
+  
+  // Сохраняем корзину
+  localStorage.setItem('cart', JSON.stringify(currentCart));
+  
+  // Обновляем счётчик
+  updateCartCount();
+  
+  // Уведомление
+  alert(`"${product.name}" добавлен в корзину (${quantity} шт.)`);
+}
+
+// Функция обновления счётчика корзины
+function updateCartCount() {
+  const savedCart = JSON.parse(localStorage.getItem('cart')) || [];
+  const count = savedCart.reduce((sum, item) => sum + item.quantity, 0);
+  const badge = document.getElementById('cart-count');
+  if (badge) {
+    badge.textContent = count;
+  }
+}
+
+    function buyNow() {
+  addToCart();  // Сначала добавляем товар
+  setTimeout(() => {
+    window.location.href = 'cart.html';  // Потом переходим в корзину
+  }, 300);
+}
+
+    function toggleWishlist() {
+      const btn = document.querySelector('.btn-wishlist i');
+      if (btn.classList.contains('far')) {
+        btn.classList.remove('far');
+        btn.classList.add('fas');
+        btn.style.color = '#f44336';
+        alert('Добавлено в избранное!');
+      } else {
+        btn.classList.remove('fas');
+        btn.classList.add('far');
+        btn.style.color = '#999';
+        alert('Удалено из избранного');
+      }
+    }
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabName).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // Обновляем счётчик корзины при загрузке
+updateCartCount();
+  </script>
+
+</body>
+</html>

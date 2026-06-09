@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Подтверждение заказа - GreenShop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #f5f5f5; }
+
+    /* ===== МОДАЛЬНОЕ ОКНО ===== */
+    .order-modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .order-modal {
+      background: #fff;
+      border-radius: 8px;
+      max-width: 500px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      border-top: 4px solid #4caf50;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: none;
+      font-size: 20px;
+      color: #999;
+      cursor: pointer;
+      transition: color .2s;
+      z-index: 10;
+    }
+    .modal-close:hover { color: #333; }
+
+    .modal-content {
+      padding: 40px 30px 30px;
+    }
+
+    /* Иконка успеха */
+    .success-icon {
+      width: 60px;
+      height: 60px;
+      background: #e8f5e9;
+      border: 2px solid #4caf50;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .success-icon i {
+      font-size: 28px;
+      color: #4caf50;
+    }
+
+    .modal-title {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 24px;
+    }
+
+    /* Информационная плашка */
+    .order-info-box {
+      background: #f8f9fa;
+      border: 1px solid #e9ecef;
+      border-radius: 6px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+    .order-info-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .order-info-item {
+      text-align: center;
+    }
+    .order-info-item .label {
+      font-size: 11px;
+      color: #999;
+      margin-bottom: 4px;
+    }
+    .order-info-item .value {
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    /* Таблица товаров */
+    .order-details-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 16px;
+    }
+
+    .order-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    .order-table th {
+      text-align: left;
+      padding: 8px 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: #999;
+      border-bottom: 1px solid #e9ecef;
+    }
+    .order-table th:last-child {
+      text-align: right;
+    }
+    .order-table td {
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 13px;
+    }
+    .order-table td:last-child {
+      text-align: right;
+    }
+    .order-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .product-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .product-cell img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      border: 1px solid #f0f0f0;
+      border-radius: 4px;
+    }
+    .product-info h4 {
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 2px;
+    }
+    .product-info .sku {
+      font-size: 11px;
+      color: #999;
+    }
+
+    .quantity-cell {
+      color: #666;
+      font-size: 13px;
+    }
+
+    .total-cell {
+      font-weight: 700;
+      color: #4caf50;
+      font-size: 14px;
+    }
+
+    /* Итоги */
+    .order-totals {
+      border-top: 1px solid #e9ecef;
+      padding-top: 16px;
+      margin-bottom: 20px;
+    }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .total-row .label {
+      color: #666;
+    }
+    .total-row .amount {
+      font-weight: 600;
+      color: #333;
+    }
+    .total-row.grand-total {
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #e9ecef;
+    }
+    .total-row.grand-total .amount {
+      font-size: 16px;
+      font-weight: 800;
+      color: #4caf50;
+    }
+
+    /* Текст о обработке */
+    .processing-text {
+      font-size: 12px;
+      color: #999;
+      text-align: center;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    /* Кнопка отслеживания */
+    .track-order-btn {
+      width: 100%;
+      background: #4caf50;
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .track-order-btn:hover {
+      background: #388e3c;
+    }
+
+
+
+    @media (max-width: 600px) {
+      .order-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .modal-content {
+        padding: 30px 20px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- ===== МОДАЛЬНОЕ ОКНО ОФОРМЛЕНИЯ ЗАКАЗА ===== -->
+<div class="checkout-overlay" id="checkout-modal" style="display:none;">
+  <div class="checkout-modal">
+    <button class="modal-close-btn" onclick="closeCheckoutModal()">
+      <i class="fas fa-times"></i>
+    </button>
+    <div class="checkout-content">
+      
+      <!-- ЛЕВАЯ КОЛОНКА: Платежный адрес -->
+      <div class="checkout-left">
+        <h3 class="checkout-title">Платежный адрес</h3>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>Имя <span class="required">*</span></label>
+            <input type="text" id="checkout-firstname" placeholder="Имя" required>
+          </div>
+          <div class="form-group">
+            <label>Фамилия <span class="required">*</span></label>
+            <input type="text" id="checkout-lastname" placeholder="Фамилия" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Страна / регион <span class="required">*</span></label>
+          <select id="checkout-country" required>
+            <option value="">Выберите страну / регион</option>
+            <option value="RU">Россия</option>
+            <option value="KZ">Казахстан</option>
+            <option value="BY">Беларусь</option>
+            <option value="UA">Украина</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Населенный пункт / город <span class="required">*</span></label>
+          <input type="text" id="checkout-city" placeholder="Населенный пункт / город" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Адрес улицы <span class="required">*</span></label>
+            <input type="text" id="checkout-address" placeholder="Номер дома и название улицы" required>
+          </div>
+          <div class="form-group">
+            <label>Индекс улицы <span class="required">*</span></label>
+            <input type="text" id="checkout-zip" placeholder="Индекс" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Город / район</label>
+          <input type="text" id="checkout-district" placeholder="Город / район">
+        </div>
+
+        <div class="form-group">
+          <label>Почта</label>
+          <input type="text" id="checkout-post" placeholder="Почта">
+        </div>
+
+        <div class="form-group">
+          <label>Адрес электронной почты <span class="required">*</span></label>
+          <input type="email" id="checkout-email" placeholder="Email" required>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="checkout-different-address">
+            <span>Отправить по другому адресу?</span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label>Примечания к заказу (необязательно)</label>
+          <textarea id="checkout-notes" rows="4" placeholder="Примечания к заказу..."></textarea>
+        </div>
+      </div>
+
+      <!-- ПРАВАЯ КОЛОНКА: Ваш заказ -->
+      <div class="checkout-right">
+        <h3 class="checkout-title">Ваш заказ</h3>
+        
+        <div class="order-summary-header">
+          <div class="order-summary-col products-col">Продукты</div>
+          <div class="order-summary-col total-col">Промежуточный итог</div>
+        </div>
+
+        <div class="order-summary-items" id="order-summary-items">
+          <!-- Заполняется через JS -->
+        </div>
+
+        <div class="order-summary-totals">
+          <div class="summary-row">
+            <span>Итого в корзину</span>
+            <span id="summary-subtotal">$2,683.00</span>
+          </div>
+          <div class="summary-row discount">
+            <span>Скидка по купону</span>
+            <span id="summary-discount">(-) $0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Отправка груза</span>
+            <span id="summary-shipping">$16.00</span>
+          </div>
+          <div class="summary-row shipping-link">
+            <a href="#">Просмотр стоимости доставки</a>
+          </div>
+          <div class="summary-row grand-total">
+            <span>Итого</span>
+            <span id="summary-total">$2,699.00</span>
+          </div>
+        </div>
+
+        <h4 class="payment-title">Способ оплаты</h4>
+        <div class="payment-methods">
+          <label class="payment-option">
+            <input type="radio" name="payment" value="paypal">
+            <span>PayPal</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="bank">
+            <span>Прямой банковский перевод</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="cash" checked>
+            <span>Наличный расчет при доставке</span>
+          </label>
+        </div>
+
+        <button class="place-order-btn" onclick="placeOrder()">Разместить заказ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <script>
+    // ===== ДАННЫЕ ЗАКАЗА (пример) =====
+    const orderData = {
+      number: 1998487,
+      date: '16 сен, 2026',
+      items: [
+        {
+          id: 1,
+          name: 'Дейзи Барбертон',
+          sku: '1995751877966',
+          price: 119,
+          quantity: 2,
+          image: 'img-png/istockphoto-1439423385-170667a.jpg'
+        },
+        {
+          id: 5,
+          name: 'Краснеющая бромелия',
+          sku: '19957518757065',
+          price: 139,
+          quantity: 6,
+          image: 'img-png/000a1f331d330164038f4f28cfb27601.jpg'
+        },
+        {
+          id: 6,
+          name: 'Пилея Кадье',
+          sku: '1995751877786',
+          price: 179,
+          quantity: 9,
+          image: 'img-png/11_1.png'
+        }
+      ],
+      shipping: 16,
+      paymentMethod: 'Наличный расчет при доставке'
+    };
+
+    // ===== ПОКАЗАТЬ МОДАЛЬНОЕ ОКНО =====
+    function showOrderModal() {
+      renderOrderDetails();
+      document.getElementById('order-modal').style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    // ===== ЗАКРЫТЬ МОДАЛЬНОЕ ОКНО =====
+    function closeOrderModal() {
+      document.getElementById('order-modal').style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+
+    // ===== РЕНДЕР ДЕТАЛЕЙ ЗАКАЗА =====
+    function renderOrderDetails() {
+      // Заполняем информацию о заказе
+      document.getElementById('order-number').textContent = orderData.number;
+      document.getElementById('order-date').textContent = orderData.date;
+
+      // Рендерим товары
+      const orderItems = document.getElementById('order-items');
+      orderItems.innerHTML = orderData.items.map(item => {
+        const itemTotal = item.price * item.quantity;
+        return `
+          <tr>
+            <td>
+              <div class="product-cell">
+                <img src="${item.image}" alt="${item.name}">
+                <div class="product-info">
+                  <h4>${item.name}</h4>
+                  <div class="sku">SKU: ${item.sku}</div>
+                </div>
+              </div>
+            </td>
+            <td class="quantity-cell">(x${item.quantity})</td>
+            <td class="total-cell">$${itemTotal.toFixed(2)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Рассчитываем итоги
+      const subtotal = orderData.items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const total = subtotal + orderData.shipping;
+
+      document.getElementById('shipping-cost').textContent = `$${orderData.shipping.toFixed(2)}`;
+      document.getElementById('grand-total').textContent = `$${total.toFixed(2)}`;
+      document.getElementById('order-total').textContent = total.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    // ===== ОТСЛЕЖИВАТЬ ЗАКАЗ =====
+    function trackOrder() {
+      alert('Переход к странице отслеживания заказа #' + orderData.number);
+      closeOrderModal();
+    }
+
+    // ===== ЗАКРЫТИЕ ПО КЛИКУ ВНЕ МОДАЛЬНОГО ОКНА =====
+    document.getElementById('order-modal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeOrderModal();
+      }
+    });
+
+    // ===== ЗАКРЫТИЕ ПО ESC =====
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeOrderModal();
+      }
+    });
+
+    // ===== АВТОМАТИЧЕСКИЙ ПОКАЗ ПРИ ОФОРМЛЕНИИ ЗАКАЗА =====
+    // Вызовите эту функцию после успешного оформления заказа в cart.html
+    function showOrderConfirmation() {
+      // Получаем данные из корзины
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      
+      if (cart.length === 0) {
+        alert('Корзина пуста!');
+        return;
+      }
+
+      // Генерируем номер заказа
+      orderData.number = Math.floor(1000000 + Math.random() * 9000000);
+      
+      // Устанавливаем текущую дату
+      const now = new Date();
+      const months = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+      orderData.date = `${now.getDate()} ${months[now.getMonth()]}, ${now.getFullYear()}`;
+      
+      // Заполняем товары
+      orderData.items = cart.map(item => ({
+        id: item.id,
+        name: item.name,
+        sku: item.sku || 'N/A',
+        price: item.price,
+        quantity: item.quantity,
+        image: item.image
+      }));
+
+      // Показываем модальное окно
+      showOrderModal();
+
+      // Очищаем корзину
+      localStorage.removeItem('cart');
+    }
+
+    // Для демонстрации показываем модалку сразу
+    // showOrderModal();
+  </script>
+
+</body>
+</html>

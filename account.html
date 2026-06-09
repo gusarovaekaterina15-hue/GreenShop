@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Личный кабинет - GreenShop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #fff; color: #333; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ===== HEADER ===== */
+    .header {
+      background: #fff;
+      border-bottom: 1px solid #f0f0f0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      height: 70px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #2e7d32;
+    }
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: #4caf50;
+      border-radius: 50% 50% 50% 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 16px;
+    }
+    .nav { display: flex; gap: 32px; }
+    .nav a {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+      position: relative;
+      transition: color .2s;
+    }
+    .nav a:hover, .nav a.active { color: #2e7d32; }
+    .nav a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -24px;
+      left: 0; right: 0;
+      height: 2px;
+      background: #4caf50;
+    }
+    .header-actions { display: flex; align-items: center; gap: 20px; }
+    .header-actions .icon-btn {
+      background: none;
+      border: none;
+      font-size: 18px;
+      color: #333;
+      cursor: pointer;
+      position: relative;
+    }
+    .cart-badge {
+      position: absolute;
+      top: -6px; right: -8px;
+      background: #4caf50;
+      color: #fff;
+      font-size: 10px;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+    .btn-login {
+      background: #4caf50;
+      color: #fff;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-login:hover { background: #388e3c; }
+
+    /* ===== ACCOUNT LAYOUT ===== */
+    .account-layout {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 40px;
+    }
+
+    /* ===== SIDEBAR ===== */
+    .account-sidebar {
+      background: #fafafa;
+      border-radius: 8px;
+      padding: 20px 0;
+      height: fit-content;
+    }
+    .sidebar-title {
+      padding: 0 24px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #333;
+      border-bottom: 1px solid #e0e0e0;
+      margin-bottom: 8px;
+    }
+    .sidebar-menu {
+      padding: 8px 0;
+    }
+    .sidebar-menu a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 24px;
+      font-size: 13px;
+      color: #666;
+      transition: all .2s;
+      cursor: pointer;
+    }
+    .sidebar-menu a:hover {
+      background: #f0f0f0;
+      color: #4caf50;
+    }
+    .sidebar-menu a.active {
+      background: #fff;
+      color: #4caf50;
+      border-left: 3px solid #4caf50;
+      font-weight: 600;
+    }
+    .sidebar-menu a i {
+      width: 18px;
+      font-size: 14px;
+    }
+    .sidebar-menu .logout {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #e0e0e0;
+      color: #4caf50;
+    }
+    .sidebar-menu .logout:hover {
+      background: #e8f5e9;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .account-main {
+      background: #fff;
+    }
+    .account-header {
+      margin-bottom: 32px;
+    }
+    .account-header h1 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #333;
+      line-height: 1.3;
+    }
+    .account-header h1 span {
+      color: #4caf50;
+    }
+
+    /* ===== PROFILE FORM ===== */
+    .profile-form {
+      margin-bottom: 40px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .form-group input:focus {
+      border-color: #4caf50;
+    }
+    .password-toggle {
+      position: relative;
+    }
+    .password-toggle input {
+      padding-right: 48px;
+    }
+    .password-toggle-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #999;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .password-toggle-btn:hover {
+      color: #4caf50;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+      margin: 32px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .save-btn {
+      background: #4caf50;
+      color: #fff;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .save-btn:hover {
+      background: #388e3c;
+    }
+    .bottom-line {
+      height: 4px;
+      background: #4caf50;
+      border-radius: 2px;
+      margin-top: 40px;
+    }
+
+    /* ===== RELATED PRODUCTS ===== */
+    .related-section {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .related-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #4caf50;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+    }
+    .related-card {
+      text-align: center;
+      cursor: pointer;
+      transition: transform .2s;
+    }
+    .related-card:hover { transform: translateY(-3px); }
+    .related-card .img-wrap {
+      background: #fff;
+      border: 1px solid #f0f0f0;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 14px;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .related-card img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .related-card .name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 6px;
+    }
+    .related-card .price {
+      font-size: 15px;
+      font-weight: 700;
+      color: #4caf50;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer-bar {
+      max-width: 1200px;
+      margin: 60px auto 0;
+      padding: 20px;
+      background: #e8f5e9;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 40px;
+    }
+    .footer-bar-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #555;
+    }
+    .footer-bar-item i {
+      color: #4caf50;
+    }
+    .copyright {
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      color: #999;
+    }
+
+    @media (max-width: 968px) {
+      .account-layout {
+        grid-template-columns: 1fr;
+      }
+      .account-sidebar {
+        display: none;
+      }
+      .related-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-bar {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .nav { display: none; }
+    }
+    @media (max-width: 600px) {
+      .related-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fas fa-leaf"></i></div>
+        GREENSHOP
+      </a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="#">Магазин</a>
+        
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn"><i class="fas fa-search"></i></button>
+        <a href="cart.html" class="icon-btn">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-badge" id="cart-count">0</span>
+        </a>
+        <button class="btn-login" id="auth-btn" onclick="handleAuthClick()">
+          <i class="fas fa-sign-in-alt"></i> Вход
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ACCOUNT LAYOUT -->
+  <div class="account-layout">
+    <!-- SIDEBAR -->
+    <aside class="account-sidebar">
+      <div class="sidebar-title">Мой аккаунт</div>
+      <nav class="sidebar-menu">
+        <a class="active" onclick="showSection('account')">
+          <i class="fas fa-user"></i>
+          <span>Реквизиты учетной записи</span>
+        </a>
+        <a onclick="showSection('address')">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>Адрес</span>
+        </a>
+        <a onclick="showSection('orders')">
+          <i class="fas fa-shopping-bag"></i>
+          <span>Заказы</span>
+        </a>
+        <a onclick="showSection('wishlist')">
+          <i class="far fa-heart"></i>
+          <span>Список желаний</span>
+        </a>
+        <a onclick="showSection('reports')">
+          <i class="fas fa-chart-bar"></i>
+          <span>Отчеты</span>
+        </a>
+        <a onclick="showSection('downloads')">
+          <i class="fas fa-download"></i>
+          <span>Загрузки</span>
+        </a>
+        <a onclick="showSection('support')">
+          <i class="fas fa-headset"></i>
+          <span>Поддержка</span>
+        </a>
+        <a class="logout" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Выйти</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="account-main">
+      <div class="account-header">
+        <h1>ТВОЙ ПЕРСОНАЛЬНЫЙ <span>АККАУНТ</span></h1>
+      </div>
+
+      <!-- PROFILE FORM -->
+      <div class="profile-form" id="account-section">
+        <div class="form-row">
+          <div class="form-group">
+            <input type="text" id="first-name" placeholder="Имя">
+          </div>
+          <div class="form-group">
+            <input type="text" id="last-name" placeholder="Фамилия">
+          </div>
+          <div class="form-group">
+            <input type="text" id="birth-date" placeholder="Дата рождения">
+          </div>
+        </div>
+
+        <h3 class="section-title">Смена пароля</h3>
+        
+        <div class="form-row">
+          <div class="form-group password-toggle">
+            <input type="password" id="current-password" placeholder="Текущий пароль">
+            <button type="button" class="password-toggle-btn" onclick="togglePassword('current-password', this)">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+          <div class="form-group password-toggle">
+            <input type="password" id="new-password" placeholder="Новый пароль">
+            <button type="button" class="password-toggle-btn" onclick="togglePassword('new-password', this)">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+          <div class="form-group password-toggle">
+            <input type="password" id="confirm-password" placeholder="Подтвердите новый пароль">
+            <button type="button" class="password-toggle-btn" onclick="togglePassword('confirm-password', this)">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <button class="save-btn" onclick="saveProfile()">Сохранить изменения</button>
+        
+        <div class="bottom-line"></div>
+      </div>
+
+      <!-- OTHER SECTIONS (hidden by default) -->
+      <div id="other-sections" style="display: none; padding: 40px; text-align: center; color: #999;">
+        <i class="fas fa-tools" style="font-size: 48px; margin-bottom: 16px;"></i>
+        <p>Этот раздел находится в разработке</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- RELATED PRODUCTS -->
+  <section class="related-section">
+    <h3 class="related-title">
+      Возможно, вас заинтересует
+      <i class="fas fa-leaf"></i>
+    </h3>
+    <div class="related-grid">
+      <a href="product.html?id=4" class="related-card">
+        <div class="img-wrap"><img src="img-png/d168cc657e0f6a6da24c610de71316fb.jpg" alt="Пляжная лучная лилия"></div>
+        <div class="name">Пляжная лучная лилия</div>
+        <div class="price">$129.00</div>
+      </a>
+      <a href="product.html?id=5" class="related-card">
+        <div class="img-wrap"><img src="img-png/000a1f331d330164038f4f28cfb27601.jpg" alt="Краснеющая бромелия"></div>
+        <div class="name">Краснеющая бромелия</div>
+        <div class="price">$139.00</div>
+      </a>
+      <a href="product.html?id=6" class="related-card">
+        <div class="img-wrap"><img src="img-png/11_1.png" alt="Пилея Кадье"></div>
+        <div class="name">Пилея Кадье</div>
+        <div class="price">$179.00</div>
+      </a>
+      <a href="product.html?id=7" class="related-card">
+        <div class="img-wrap"><img src="img-png/bc26e5b94368539281f047b262165dce.jpg" alt="Папоротник"></div>
+        <div class="name">Папоротник "Птичье гнездо"</div>
+        <div class="price">$99.00</div>
+      </a>
+      <a href="product.html?id=9" class="related-card">
+        <div class="img-wrap"><img src="img-png/eccbc682b8cb3b0e7086ee53f47330ca.jpg" alt="Китайское"></div>
+        <div class="name">Китайское вечнозеленое растение</div>
+        <div class="price">$39.00</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER BAR -->
+  <div class="footer-bar">
+    <div class="footer-bar-item">
+      <i class="fas fa-map-marker-alt"></i>
+      <span>г.Пенза, ул.Дружбы 6</span>
+    </div>
+    <div class="footer-bar-item">
+      <i class="fas fa-envelope"></i>
+      <span>contact@greenshop.com</span>
+    </div>
+    <div class="footer-bar-item">
+      <i class="fas fa-phone"></i>
+      <span>+88 01911 717 490</span>
+    </div>
+  </div>
+
+  <div class="copyright">© 2026 GreenShop. All Rights Reserved.</div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // ===== CHECK AUTH =====
+    let currentUser = null;
+
+    function checkAuth() {
+      const user = localStorage.getItem('greenshop_current_user');
+      if (!user) {
+        // Если не авторизован - перенаправляем на главную
+        window.location.href = 'index.html';
+        return false;
+      }
+      currentUser = JSON.parse(user);
+      loadUserData();
+      return true;
+    }
+
+    // ===== LOAD USER DATA =====
+    function loadUserData() {
+      if (!currentUser) return;
+      
+      document.getElementById('first-name').value = currentUser.username || '';
+      document.getElementById('last-name').value = currentUser.lastName || '';
+      document.getElementById('birth-date').value = currentUser.birthDate || '';
+      
+      // Обновляем кнопку в шапке
+      updateAuthButton();
+    }
+
+    // ===== UPDATE AUTH BUTTON =====
+    function updateAuthButton() {
+      const btn = document.getElementById('auth-btn');
+      if (currentUser) {
+        btn.innerHTML = `<i class="fas fa-user"></i> ${currentUser.username}`;
+        btn.onclick = () => window.location.href = 'account.html';
+      } else {
+        btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Вход';
+        btn.onclick = () => window.location.href = 'index.html';
+      }
+    }
+
+    // ===== TOGGLE PASSWORD =====
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector('i');
+      
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    }
+
+    // ===== SAVE PROFILE =====
+    function saveProfile() {
+      const firstName = document.getElementById('first-name').value.trim();
+      const lastName = document.getElementById('last-name').value.trim();
+      const birthDate = document.getElementById('birth-date').value.trim();
+      const currentPassword = document.getElementById('current-password').value;
+      const newPassword = document.getElementById('new-password').value;
+      const confirmPassword = document.getElementById('confirm-password').value;
+
+      // Обновляем основные данные
+      if (currentUser) {
+        currentUser.username = firstName;
+        currentUser.lastName = lastName;
+        currentUser.birthDate = birthDate;
+
+        // Смена пароля
+        if (currentPassword || newPassword || confirmPassword) {
+          if (!currentPassword || !newPassword || !confirmPassword) {
+            alert('Заполните все поля для смены пароля');
+            return;
+          }
+
+          if (currentPassword !== currentUser.password) {
+            alert('Текущий пароль введен неверно');
+            return;
+          }
+
+          if (newPassword !== confirmPassword) {
+            alert('Новые пароли не совпадают');
+            return;
+          }
+
+          if (newPassword.length < 6) {
+            alert('Пароль должен содержать минимум 6 символов');
+            return;
+          }
+
+          currentUser.password = newPassword;
+        }
+
+        // Сохраняем в localStorage
+        localStorage.setItem('greenshop_current_user', JSON.stringify(currentUser));
+        
+        // Обновляем в общем списке пользователей
+        const users = JSON.parse(localStorage.getItem('greenshop_users')) || [];
+        const userIndex = users.findIndex(u => u.id === currentUser.id);
+        if (userIndex !== -1) {
+          users[userIndex] = currentUser;
+          localStorage.setItem('greenshop_users', JSON.stringify(users));
+        }
+
+        alert('Изменения сохранены успешно!');
+        
+        // Очищаем поля пароля
+        document.getElementById('current-password').value = '';
+        document.getElementById('new-password').value = '';
+        document.getElementById('confirm-password').value = '';
+      }
+    }
+
+    // ===== SHOW SECTION =====
+    function showSection(section) {
+      // Убираем active со всех пунктов меню
+      document.querySelectorAll('.sidebar-menu a').forEach(a => a.classList.remove('active'));
+      
+      // Добавляем active на текущий
+      event.currentTarget.classList.add('active');
+
+      // Показываем нужный раздел
+      if (section === 'account') {
+        document.getElementById('account-section').style.display = 'block';
+        document.getElementById('other-sections').style.display = 'none';
+      } else {
+        document.getElementById('account-section').style.display = 'none';
+        document.getElementById('other-sections').style.display = 'block';
+      }
+    }
+
+    // ===== LOGOUT =====
+    function logout() {
+      if (confirm('Вы уверены, что хотите выйти?')) {
+        localStorage.removeItem('greenshop_current_user');
+        window.location.href = 'index.html';
+      }
+    }
+
+    // ===== HANDLE AUTH BUTTON CLICK =====
+    function handleAuthClick() {
+      if (currentUser) {
+        window.location.href = 'account.html';
+      } else {
+        window.location.href = 'index.html';
+      }
+    }
+
+    // ===== UPDATE CART COUNT =====
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('cart-count').textContent = count;
+    }
+
+    // ===== INIT =====
+    document.addEventListener('DOMContentLoaded', function() {
+      if (checkAuth()) {
+        updateCartCount();
+      }
+    });
+  </script>
+
+</body>
+</html>
